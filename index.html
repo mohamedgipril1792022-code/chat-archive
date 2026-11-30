@@ -76,7 +76,6 @@ mark{background:#e8b84a;color:#000;border-radius:3px}
   <div class="ic">🔒</div>
   <h1>أرشيف خاص</h1>
   <input type="password" id="pw" placeholder="الكود السري" autocomplete="current-password" autofocus>
-  <label><input type="checkbox" id="rem" checked> افتكرني على الجهاز ده</label>
   <button class="pri" id="go" type="submit" style="width:100%">فتح</button>
   <div class="err" id="err"></div>
  </form>
@@ -246,16 +245,16 @@ async function unlock(pass,remember,quiet){
   try{if(quiet)localStorage.removeItem('nest-pass')}catch(x){}
   return false;
  }
- if(remember){try{localStorage.setItem('nest-pass',pass)}catch(e){}}
+ 
  show();return true;
 }
-$('lf').onsubmit=function(e){e.preventDefault();var b=$('go');b.disabled=true;b.textContent='…';unlock($('pw').value,$('rem').checked,false).then(function(ok){b.disabled=false;b.textContent='فتح';if(ok)$('pw').value=''})};
+$('lf').onsubmit=function(e){e.preventDefault();var b=$('go');b.disabled=true;b.textContent='…';unlock($('pw').value,false,false).then(function(ok){b.disabled=false;b.textContent='فتح';if(ok)$('pw').value=''})};
 $('menu').onclick=function(){$('side').classList.add('open');$('shade').classList.add('on')};
 $('shade').onclick=closeSide;
 $('asks').onclick=function(){asks();closeSide()};$('bs').onclick=search;$('bf').onclick=files;$('be').onclick=exportMd;$('pc').onclick=closePanel;$('lk').onclick=lockNow;
 $('thm').onclick=function(){var n=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('nest-theme',n)}catch(e){}};
 try{var th=localStorage.getItem('nest-theme');if(th)document.documentElement.setAttribute('data-theme',th)}catch(e){}
-try{var sp=localStorage.getItem('nest-pass');if(sp)unlock(sp,true,true)}catch(e){}
+try{localStorage.removeItem('nest-pass')}catch(e){}
 })();
 </script>
 </body>
